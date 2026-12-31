@@ -19,7 +19,7 @@ Voxel Forge runs on your own computer. Describe a thing and the AI you already u
 
 ## Start it
 
-You need [Node.js](https://nodejs.org) 20 or newer.
+You need [Node.js](https://nodejs.org) 20.19 or newer (the version its page offers you is right).
 
 1. Press the green **Code** button above, then **Download ZIP**, and unpack it.
 2. Open a terminal in that folder and run these two, one after the other:

@@ -1,7 +1,7 @@
 {
   "name": "voxel-forge",
   "private": true,
-  "version": "0.1.0",
+  "version": "0.1.1",
   "type": "module",
   "description": "Make 3D models out of cubes: describe one, let an AI make it, look at it, use it in any game.",
   "scripts": {
@@ -10,7 +10,7 @@
     "bring": "node scripts/bring.mjs",
     "check": "node scripts/check.mjs",
     "community": "node scripts/community.mjs",
-    "test": "node --test test/"
+    "test": "node --test test/*.test.js"
   },
   "devDependencies": {
     "@gltf-transform/core": "^4.5.1",
@@ -18,7 +18,7 @@
     "@gltf-transform/functions": "^4.5.1",
     "meshoptimizer": "^1.3.0",
     "three": "^0.160.1",
-    "vite": "^5.4.21"
+    "vite": "^7.3.8"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.25.0",
@@ -32,6 +32,6 @@
   "homepage": "https://github.com/kieranfort/voxel-forge#readme",
   "bugs": "https://github.com/kieranfort/voxel-forge/issues",
   "engines": {
-    "node": ">=20"
+    "node": ">=20.19"
   }
 }

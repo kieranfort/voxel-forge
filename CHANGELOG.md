@@ -1,5 +1,10 @@
 # Changes
 
+## 0.1.1 (beta)
+
+- A newer Vite, without the known security problems of the old one
+- `npm test` works with Node.js 22 and newer
+
 ## 0.1.0 (beta)
 
 The first public version.

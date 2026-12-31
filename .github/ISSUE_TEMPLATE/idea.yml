@@ -1,0 +1,5 @@
+name: An idea
+description: Something Voxel Forge should be able to do
+labels: [enhancement]
+body:
+  - { type: textarea, id: what, attributes: { label: What would you like to do?, description: "Say what you are making and what is in your way, not only the button you want." }, validations: { required: true } }

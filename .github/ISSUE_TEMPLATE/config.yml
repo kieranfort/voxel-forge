@@ -1,0 +1,3 @@
+blank_issues_enabled: true
+contact_links:
+  - { name: Share a model, url: "https://github.com/kieranfort/voxel-forge-community", about: Models people made go to the community }

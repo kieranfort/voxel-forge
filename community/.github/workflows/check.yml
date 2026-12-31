@@ -1,0 +1,12 @@
+# Checks a shared model before the owner looks at it. It has no rights here: it only reads.
+name: Check the models
+on: pull_request
+permissions: { contents: read }
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: node scripts/index.mjs --check

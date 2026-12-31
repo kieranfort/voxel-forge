@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0f1013">
+  <title>Voxel Forge</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='m12 2 9 5-9 5-9-5z' fill='%23ffd34d'/%3E%3Cpath d='M12 12v10l9-5V7z' fill='%23e5674b'/%3E%3Cpath d='M12 12v10l-9-5V7z' fill='%233d54e8'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/src/viewer/style.css">
+</head>
+<body>
+  <a class="skip" href="#content">Skip to the models</a>
+  <nav id="rail" aria-label="Pages">
+    <a id="brand" href="#" aria-label="Voxel Forge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 9 5-9 5-9-5z" fill="#ffd34d"/><path d="M12 12v10l9-5V7z" fill="#ff7a59"/><path d="M12 12v10l-9-5V7z" fill="#c9527a"/></svg></a>
+    <a href="#" data-page="home" data-icon="cube"><span>Models</span></a><a href="#/community" data-page="community" data-icon="people"><span>Community</span></a>
+    <a href="#/settings" data-page="settings" data-icon="gear"><span>Settings</span></a>
+  </nav>
+
+  <main id="content" tabindex="-1">
+    <section id="home" hidden></section>
+    <section id="community" hidden></section>
+    <section id="settings" hidden></section>
+  </main>
+
+  <main id="model" hidden>
+    <aside id="info">
+      <div id="tabs" role="tablist" aria-label="What you do with the model" hidden></div>
+      <div id="infoTop"><div id="about"></div>
+        <div id="rig" hidden><div id="rigMove"></div><div id="rigLooks"></div><div id="rigPaint"></div></div>
+        <div id="facts"></div><div id="forms" hidden></div></div>
+      <div id="change"></div><div id="formBar" hidden></div>
+    </aside>
+    <div id="stage">
+      <canvas id="view" aria-label="The model in 3D. Drag to turn it, scroll to come closer."></canvas>
+      <div id="tools">
+        <a class="btn" id="back" href="#" data-icon="back"><span>Models</span></a>
+        <div class="seg" id="ways" hidden role="group" aria-label="How you look at the room">
+          <button type="button" id="walk" aria-pressed="false" data-icon="person">Inside</button><button type="button" id="above" aria-pressed="false" data-icon="layers">From above</button><button type="button" id="fly" aria-pressed="false" data-icon="fly">Edit room</button>
+        </div>
+        <div class="seg" id="floorsWrap" hidden role="group" aria-label="Floors"><span>Floor</span><span id="floors"></span></div>
+        <button class="btn" id="upgBtn" type="button" hidden title="Switch the building's upgrades on and off" data-icon="plus"><span>Upgrades</span></button>
+        <div id="acts"></div>
+      </div>
+      <div id="show">
+        <div class="seg" id="looks" role="group" aria-label="How the model is drawn"><button type="button" data-look="colour" aria-pressed="true">Colour</button><button type="button" data-look="clay" aria-pressed="false">Clay</button><button type="button" data-look="lines" aria-pressed="false">Lines</button></div>
+        <div class="seg">
+          <button type="button" id="spin" aria-pressed="false" title="Turn by itself" aria-label="Turn by itself" data-icon="right"></button>
+          <label class="tick" id="lampsWrap" title="Dark, with the model's own lamps on" data-icon="moon"><input type="checkbox" id="lamps" aria-label="Night"></label>
+          <label class="tick" title="A person of 1.80 m beside it" data-icon="person"><input type="checkbox" id="person" aria-label="A person beside it"></label>
+          <label class="tick" hidden title="Show the ceiling (0)" data-icon="roof"><input type="checkbox" id="roof" aria-label="Ceiling"></label>
+          <button type="button" id="again3d" title="Back to the first view" aria-label="Back to the first view" data-icon="home"></button>
+        </div>
+      </div>
+      <aside id="upgPanel" hidden>
+        <div class="phead"><h2>Upgrades</h2><span id="upgCount"></span><button class="btn small" id="upgAll" type="button">All</button><button class="btn small" id="upgNone" type="button">None</button></div>
+        <p class="hint">Grey ones need the one above them first.</p>
+        <div id="upgList"></div>
+      </aside>
+      <div id="dock">
+        <div id="piecebar" hidden><span id="pieceName"></span>
+          <select id="pieceUpg" aria-label="Which upgrade brings this piece"></select>
+          <button class="btn small" type="button" data-act="left" title="Turn left (Shift T)" aria-label="Turn left" data-icon="left"></button><button class="btn small" type="button" data-act="right" title="Turn right (T)" aria-label="Turn right" data-icon="right"></button>
+          <button class="btn small" type="button" data-act="dup" title="Duplicate (Ctrl D)">Copy</button><button class="btn small danger" type="button" data-act="del" title="Delete (Del)">Delete</button>
+          <button class="btn small" type="button" data-act="none" title="Deselect (Esc)" aria-label="Deselect" data-icon="close"></button></div>
+        <div id="movehelp" class="hints" hidden>
+          <span><kbd>W A S D</kbd> move</span><span><kbd>Q</kbd><kbd>E</kbd> turn</span><span><kbd>Wheel</kbd> zoom</span><span><kbd>Right drag</kbd> look round</span><span><kbd>1</kbd><kbd>2</kbd> floors</span>
+          <span><kbd>Click</kbd> pick a piece, drag it</span><span><kbd>Shift</kbd> pick more</span><span><kbd>Alt</kbd> don't snap</span><span><kbd>T</kbd> turn it</span><span><kbd>PgUp</kbd><kbd>PgDn</kbd> raise</span><span><kbd>Del</kbd> delete</span><span><kbd>Esc</kbd> done</span>
+          <span class="btns"><button class="btn small" id="addDoor" type="button" title="Then click a wall between two rooms">Add door</button><button class="btn small" id="undo" type="button">Undo</button><button class="btn small" id="resetLayout" type="button">Reset room</button></span>
+        </div>
+        <div id="flyhelp" class="hints" hidden><span><kbd>W A S D</kbd> move</span><span><kbd>Q</kbd><kbd>E</kbd> turn</span><span><kbd>R</kbd><kbd>F</kbd> tilt</span><span><kbd>Wheel</kbd> zoom</span><span><kbd>Esc</kbd> done</span></div>
+        <div id="walkhelp" class="hints" hidden><span>Drag to look round</span><span>Click the floor to walk there</span><span><kbd>W A S D</kbd> walk</span></div>
+      </div>
+      <div id="lodSay" hidden></div>
+      <div id="busy" hidden role="status"><span class="spin"></span>Building the model</div>
+      <div id="error" hidden role="alert"></div>
+    </div>
+    <aside id="lib"><div class="phead"><select id="libCat" aria-label="Which models"></select></div><label class="find" data-icon="search"><input id="libFind" type="search" placeholder="Find a model" aria-label="Find a model" autocomplete="off" spellcheck="false"></label><div id="libList"></div></aside>
+    <aside id="pieces" hidden>
+      <div class="phead"><h2>Add pieces</h2></div>
+      <input id="pfind" type="search" placeholder="Find a piece" aria-label="Find a piece">
+      <p class="hint">Click one to put it in the middle of the view, or drag it onto the floor.</p>
+      <div id="ptree"></div>
+    </aside>
+  </main>
+  <div id="toast" hidden role="status"></div>
+  <script type="module" src="/src/viewer/main.js"></script>
+</body>
+</html>

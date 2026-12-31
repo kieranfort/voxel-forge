@@ -1,0 +1,21 @@
+// WIDER, NARROWER, TALLER, LONGER, without pulling the cubes out of shape. A model is cut into slices along a side; where one slice looks like the next (a wall between two windows, a trunk, a van's side) slices are
+// put in or taken out, evenly over all such places. Corners, windows, wheels and letters keep their own size. What moves on its own (wheels) is carried along.
+//   stretch(shape, { x: 1.2, y: 1, z: 1 }) -> shape
+export function stretch(shape, by) { let s = shape; for (const [k, name] of ['x', 'y', 'z'].entries()) { const t = Math.max(0.5, Math.min(2.5, by[name] || 1)); if (Math.abs(t - 1) > 0.01) s = along(s, k, t); } return s; }
+function along(shape, ax, times) {
+  const cell = shape.cell, main = shape.bodies.reduce((a, b) => (a.id.length >= b.id.length ? a : b)), n = main.dims[ax], cost = new Float64Array(n), st = [main.dims[1] * main.dims[2], main.dims[2], 1], u = (ax + 1) % 3, w = (ax + 2) % 3, { id, looks } = main;
+  // how much of a slice changes from its neighbours: shape counts far more than colour
+  for (let l = 1; l < n - 1; l++) { let c = 0; for (let a = 1; a < main.dims[u] - 1; a++) for (let e = 1; e < main.dims[w] - 1; e++) { const at = l * st[ax] + a * st[u] + e * st[w], v = id[at], o = id[at + st[ax]]; if (v === o) continue; if (!v !== !o) c += 6; else if (v > 1 && o > 1) { const p = looks[v - 2], q = looks[o - 2]; c += p.kind !== q.kind ? 4 : Math.min(2, 5 * Math.hypot(...p.rgb.map((x, k) => x - q.rgb[k]))); } } cost[l] = c; }
+  // other bodies (wheels) must not be cut: their slices are dear
+  for (const b of shape.bodies) if (b !== main) for (let l = 1; l < n - 1; l++) { const x = main.min[ax] + (l + 0.5) * cell; if (x > b.min[ax] && x < b.min[ax] + b.dims[ax] * cell) cost[l] += 1e6; }
+  const inner = n - 2, want = Math.max(4, Math.round(inner * times)), diff = want - inner, order = Array.from({ length: inner }, (_, i) => i + 1), copies = new Int32Array(n).fill(1), used = new Float64Array(n), base = cost.slice().sort()[Math.floor(n * 0.3)] + 1, left = shape.bodies.length > 1 && ax === 0;
+  // one slice after the other, always the cheapest; a slice that was used gets dearer, and so do those beside it, so it spreads
+  for (let q = 0; q < Math.abs(diff); q++) { let best = -1, low = 1e18; for (const l of order) { if (diff < 0 && !copies[l]) continue; const c = cost[l] + used[l]; if (c < low) { low = c; best = l; } } if (best < 0) break; copies[best] += diff > 0 ? 1 : -1; for (let d = -3; d <= 3; d++) if (best + d > 0 && best + d < n - 1) used[best + d] += base * (d ? 0.5 / Math.abs(d) : 1.2); }
+  if (left) for (let l = 1, r = n - 2; l < r; l++, r--) { const t = copies[l] + copies[r]; copies[l] = Math.ceil(t / 2); copies[r] = Math.floor(t / 2); if (t % 2 && l % 2) [copies[l], copies[r]] = [copies[r], copies[l]]; }      // (a car stays alike left and right)
+  const from = []; for (let l = 0; l < n; l++) for (let c = 0; c < copies[l]; c++) from.push(l); const dims = main.dims.slice(); dims[ax] = from.length; const out = new Uint16Array(dims[0] * dims[1] * dims[2]), so = [dims[1] * dims[2], dims[2], 1];
+  for (let l = 0; l < from.length; l++) for (let a = 0; a < dims[u]; a++) for (let e = 0; e < dims[w]; e++) out[l * so[ax] + a * so[u] + e * so[w]] = id[from[l] * st[ax] + a * st[u] + e * st[w]];
+  const min = main.min.slice(), grow = (from.length - n) * cell; if (ax !== 1) min[ax] -= grow / 2; const start = new Float64Array(n + 1); for (let l = 0; l < n; l++) start[l + 1] = start[l] + copies[l]; const moved = (x) => { const p = Math.max(0, Math.min(n - 0.001, (x - main.min[ax]) / cell)), l = Math.floor(p); return min[ax] + (start[l] + (p - l) * copies[l]) * cell; };
+  const shift = (b) => { const mid = b.min[ax] + b.dims[ax] * cell / 2; return Math.round((moved(mid) - mid) / cell * 2) * cell / 2; };
+  const steps = new Map(), bodies = shape.bodies.map(b => { if (b === main) return { ...b, dims, min, id: out }; const d = shift(b), m = b.min.slice(); m[ax] += d; return { ...b, min: m, joints: b.joints.map(j => { if (!steps.has(j.name)) { const at = j.at.slice(); at[3 + ax * 4] += d / 100; steps.set(j.name, { ...j, at }); } return steps.get(j.name); }) }; });
+  return { ...shape, bodies, lights: (shape.lights || []).map(L => ({ ...L, at: L.at.map((x, k) => (k === ax ? moved(x * 100) / 100 : x)) })) };
+}

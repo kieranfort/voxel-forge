@@ -1,0 +1,7 @@
+name: Something is wrong
+description: The page, a model or a saved file does not do what it should
+labels: [bug]
+body:
+  - { type: textarea, id: what, attributes: { label: What happened?, description: What you did, what you expected, and what you got. A picture helps. }, validations: { required: true } }
+  - { type: textarea, id: model, attributes: { label: The model, description: Which one? If you made it, paste its file here., render: js } }
+  - { type: input, id: where, attributes: { label: Where, description: "Your computer, browser and Node.js version. For a file for games: the engine and its version." } }

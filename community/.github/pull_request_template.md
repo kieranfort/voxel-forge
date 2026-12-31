@@ -1,0 +1,3 @@
+- [ ] I made this model, or its license lets me share it.
+- [ ] Anybody may use and change it if they name me (CC BY 4.0).
+- [ ] It shows no brand, logo or real person.

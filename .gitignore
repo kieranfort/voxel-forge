@@ -1,0 +1,8 @@
+node_modules/
+out/
+.DS_Store
+# yours, never the tool's: settings, what you make and download, what waits to be shared
+forge.local.json
+library/
+shared/
+requests.md
